@@ -1,0 +1,111 @@
+{
+  "id": "pet",
+  "label": "Pet",
+  "format": "custom",
+  "repeatable": true,
+  "status": true,
+  "json": {
+    "Main": {
+      "uid": {
+        "type": "UID",
+        "config": {
+          "label": "UID (slug)"
+        }
+      },
+      "foto": {
+        "type": "Image",
+        "config": {
+          "label": "Foto",
+          "constraint": {},
+          "thumbnails": []
+        }
+      },
+      "nome_completo": {
+        "type": "Text",
+        "config": {
+          "label": "Nome do Pet",
+          "placeholder": "Nome do pet"
+        }
+      },
+      "data_nascimento": {
+        "type": "Date",
+        "config": {
+          "label": "Data de Nascimento"
+        }
+      },
+      "especie": {
+        "type": "Select",
+        "config": {
+          "label": "Espécie",
+          "placeholder": "Selecione",
+          "options": ["cachorro", "gato"]
+        }
+      },
+      "raca": {
+        "type": "Text",
+        "config": {
+          "label": "Raça",
+          "placeholder": "Raça do pet"
+        }
+      },
+      "cor": {
+        "type": "Text",
+        "config": {
+          "label": "Cor",
+          "placeholder": "Cor do pet"
+        }
+      },
+      "alergias": {
+        "type": "Text",
+        "config": {
+          "label": "Alergias",
+          "placeholder": "Alergias conhecidas (opcional)"
+        }
+      },
+      "castrado": {
+        "type": "Select",
+        "config": {
+          "label": "Castrado",
+          "placeholder": "Selecione",
+          "options": ["Sim", "Não"]
+        }
+      },
+      "desenvolvedor_slug": {
+        "type": "Text",
+        "config": {
+          "label": "Desenvolvedor Slug",
+          "placeholder": "Slug do card Pessoa do desenvolvedor"
+        }
+      },
+      "responsaveis": {
+        "type": "Group",
+        "config": {
+          "label": "Responsáveis",
+          "fields": {
+            "nome_responsavel": {
+              "type": "Text",
+              "config": {
+                "label": "Nome do Responsável",
+                "placeholder": "Nome"
+              }
+            },
+            "contato_responsavel": {
+              "type": "Text",
+              "config": {
+                "label": "Contato do Responsável",
+                "placeholder": "(00) 00000-0000"
+              }
+            },
+            "parentesco": {
+              "type": "Text",
+              "config": {
+                "label": "Parentesco",
+                "placeholder": "Ex: Tutor, Dono"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

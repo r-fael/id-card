@@ -1,0 +1,154 @@
+{
+  "id": "idoso",
+  "label": "Idoso",
+  "format": "custom",
+  "repeatable": true,
+  "status": true,
+  "json": {
+    "Main": {
+      "uid": {
+        "type": "UID",
+        "config": {
+          "label": "UID (slug)"
+        }
+      },
+      "foto": {
+        "type": "Image",
+        "config": {
+          "label": "Foto",
+          "constraint": {},
+          "thumbnails": []
+        }
+      },
+      "nome_completo": {
+        "type": "Text",
+        "config": {
+          "label": "Nome Completo",
+          "placeholder": "Nome completo"
+        }
+      },
+      "data_nascimento": {
+        "type": "Date",
+        "config": {
+          "label": "Data de Nascimento"
+        }
+      },
+      "tipo_sanguineo": {
+        "type": "Select",
+        "config": {
+          "label": "Tipo Sanguíneo",
+          "placeholder": "Selecione",
+          "options": ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-", "Não sei"]
+        }
+      },
+      "alergias": {
+        "type": "Text",
+        "config": {
+          "label": "Alergias",
+          "placeholder": "Alergias conhecidas (opcional)"
+        }
+      },
+      "pcd": {
+        "type": "Text",
+        "config": {
+          "label": "PCD",
+          "placeholder": "Deficiência (opcional)"
+        }
+      },
+      "condicoes_medicas": {
+        "type": "Text",
+        "config": {
+          "label": "Condições Médicas",
+          "placeholder": "Ex: hipertensão, diabetes"
+        }
+      },
+      "medicamentos_continuos": {
+        "type": "StructuredText",
+        "config": {
+          "label": "Medicamentos de Uso Contínuo",
+          "placeholder": "Lista de medicamentos",
+          "multi": "paragraph,list-item"
+        }
+      },
+      "endereco": {
+        "type": "Text",
+        "config": {
+          "label": "Endereço",
+          "placeholder": "Endereço completo"
+        }
+      },
+      "email": {
+        "type": "Text",
+        "config": {
+          "label": "E-mail",
+          "placeholder": "email@exemplo.com (opcional)"
+        }
+      },
+      "desenvolvedor_slug": {
+        "type": "Text",
+        "config": {
+          "label": "Desenvolvedor Slug",
+          "placeholder": "Slug do card Pessoa do desenvolvedor"
+        }
+      },
+      "responsaveis": {
+        "type": "Group",
+        "config": {
+          "label": "Responsáveis",
+          "fields": {
+            "nome_responsavel": {
+              "type": "Text",
+              "config": {
+                "label": "Nome do Responsável",
+                "placeholder": "Nome"
+              }
+            },
+            "contato_responsavel": {
+              "type": "Text",
+              "config": {
+                "label": "Contato do Responsável",
+                "placeholder": "(00) 00000-0000"
+              }
+            },
+            "parentesco": {
+              "type": "Text",
+              "config": {
+                "label": "Parentesco",
+                "placeholder": "Ex: Filho(a), Neto(a)"
+              }
+            }
+          }
+        }
+      },
+      "contatos_emergencia": {
+        "type": "Group",
+        "config": {
+          "label": "Contatos de Emergência",
+          "fields": {
+            "nome_contato": {
+              "type": "Text",
+              "config": {
+                "label": "Nome do Contato",
+                "placeholder": "Nome"
+              }
+            },
+            "telefone_contato": {
+              "type": "Text",
+              "config": {
+                "label": "Telefone do Contato",
+                "placeholder": "(00) 00000-0000"
+              }
+            },
+            "relacao": {
+              "type": "Text",
+              "config": {
+                "label": "Relação",
+                "placeholder": "Ex: Filho(a), Cuidador(a)"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

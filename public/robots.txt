@@ -1,0 +1,11 @@
+# Apenas o card do Desenvolvedor (Pessoa) é público e indexável
+# Todos os outros perfis são noindex via metadata individual
+
+User-agent: *
+Disallow: /crianca/
+Disallow: /idoso/
+Disallow: /pet/
+Allow: /pessoa/
+Allow: /
+
+Sitemap: https://seudominio.com.br/sitemap.xml

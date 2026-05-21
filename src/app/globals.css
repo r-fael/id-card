@@ -1,0 +1,268 @@
+@import "tailwindcss";
+
+/* =============================================
+   DESIGN SYSTEM — ID Card Digital
+   Tailwind v4 (@theme inline)
+   ============================================= */
+
+@theme inline {
+  /* --- Tipografia (usa as vars do next/font injetadas em layout.tsx) --- */
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-sora), system-ui, sans-serif;
+
+  /* --- Perfil: Criança (azul-índigo suave) --- */
+  --color-child-50: #eef2ff;
+  --color-child-100: #e0e7ff;
+  --color-child-200: #c7d2fe;
+  --color-child-400: #818cf8;
+  --color-child-500: #6366f1;
+  --color-child-600: #4f46e5;
+  --color-child-700: #4338ca;
+  --color-child-900: #1e1b4b;
+
+  /* --- Perfil: Idoso (verde-esmeralda elegante) --- */
+  --color-elder-50: #ecfdf5;
+  --color-elder-100: #d1fae5;
+  --color-elder-200: #a7f3d0;
+  --color-elder-400: #34d399;
+  --color-elder-500: #10b981;
+  --color-elder-600: #059669;
+  --color-elder-700: #047857;
+  --color-elder-900: #064e3b;
+
+  /* --- Perfil: Pet Gato (lilás/roxo místico) --- */
+  --color-cat-50: #faf5ff;
+  --color-cat-100: #f3e8ff;
+  --color-cat-200: #e9d5ff;
+  --color-cat-400: #c084fc;
+  --color-cat-500: #a855f7;
+  --color-cat-600: #9333ea;
+  --color-cat-700: #7e22ce;
+  --color-cat-900: #3b0764;
+
+  /* --- Perfil: Pet Cachorro (âmbar/dourado caloroso) --- */
+  --color-dog-50: #fffbeb;
+  --color-dog-100: #fef3c7;
+  --color-dog-200: #fde68a;
+  --color-dog-400: #fbbf24;
+  --color-dog-500: #f59e0b;
+  --color-dog-600: #d97706;
+  --color-dog-700: #b45309;
+  --color-dog-900: #451a03;
+
+  /* --- Perfil: Pessoa/Dev (rosa-magenta premium) --- */
+  --color-person-50: #fff1f2;
+  --color-person-100: #ffe4e6;
+  --color-person-200: #fecdd3;
+  --color-person-400: #fb7185;
+  --color-person-500: #f43f5e;
+  --color-person-600: #e11d48;
+  --color-person-700: #be123c;
+  --color-person-900: #4c0519;
+
+  /* --- Saúde / Alertas --- */
+  --color-health-blood: #ef4444;
+  --color-health-allergy: #f97316;
+  --color-health-pcd: #3b82f6;
+  --color-health-meds: #8b5cf6;
+
+  /* --- Neutros --- */
+  --color-surface: #0f0f13;
+  --color-surface-card: #16161d;
+  --color-border-subtle: rgba(255, 255, 255, 0.08);
+  --color-text-muted: rgba(255, 255, 255, 0.45);
+}
+
+/* =============================================
+   BASE STYLES
+   ============================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: #0f0f13;
+  color: #f8fafc;
+  font-family: var(--font-sans);
+  min-height: 100dvh;
+  line-height: 1.6;
+}
+
+/* =============================================
+   CUSTOM UTILITIES
+   ============================================= */
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  /* Glassmorphism base */
+  .glass {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .glass-strong {
+    background: rgba(255, 255, 255, 0.09);
+    backdrop-filter: blur(32px) saturate(200%);
+    -webkit-backdrop-filter: blur(32px) saturate(200%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  /* Glow effects por perfil */
+  .glow-child {
+    box-shadow:
+      0 0 40px rgba(99, 102, 241, 0.25),
+      0 0 80px rgba(99, 102, 241, 0.1);
+  }
+  .glow-elder {
+    box-shadow:
+      0 0 40px rgba(16, 185, 129, 0.25),
+      0 0 80px rgba(16, 185, 129, 0.1);
+  }
+  .glow-cat {
+    box-shadow:
+      0 0 40px rgba(168, 85, 247, 0.25),
+      0 0 80px rgba(168, 85, 247, 0.1);
+  }
+  .glow-dog {
+    box-shadow:
+      0 0 40px rgba(245, 158, 11, 0.25),
+      0 0 80px rgba(245, 158, 11, 0.1);
+  }
+  .glow-person {
+    box-shadow:
+      0 0 40px rgba(244, 63, 94, 0.25),
+      0 0 80px rgba(244, 63, 94, 0.1);
+  }
+
+  /* Text gradient */
+  .text-gradient-child {
+    background: linear-gradient(135deg, #818cf8 0%, #6366f1 50%, #4f46e5 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .text-gradient-elder {
+    background: linear-gradient(135deg, #6ee7b7 0%, #10b981 50%, #059669 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .text-gradient-cat {
+    background: linear-gradient(135deg, #d8b4fe 0%, #a855f7 50%, #9333ea 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .text-gradient-dog {
+    background: linear-gradient(135deg, #fde68a 0%, #f59e0b 50%, #d97706 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .text-gradient-person {
+    background: linear-gradient(135deg, #fda4af 0%, #f43f5e 50%, #e11d48 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Noise texture overlay */
+  .noise::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  /* Scrollbar styling */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 4px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 9999px;
+  }
+
+  /* Badge pill */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.025em;
+  }
+
+  /* Shimmer animation */
+  .shimmer {
+    background: linear-gradient(
+      105deg,
+      transparent 40%,
+      rgba(255, 255, 255, 0.07) 50%,
+      transparent 60%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2.5s infinite;
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+
+  /* Pulse dot */
+  .pulse-dot {
+    animation: pulse-dot 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes pulse-dot {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.3;
+    }
+  }
+
+  /* Float animation */
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+}
